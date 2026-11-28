@@ -67,7 +67,7 @@ class MailchimpLog extends DataObject
         $fields = parent::getCMSFields();
         $fields->replaceField(
             'Response',
-            LiteralField::create('Response', '<pre>' . print_r(json_decode($this->Response, true), 1) . '</pre>')
+            LiteralField::create('Response', '<pre>' . htmlspecialchars(print_r(json_decode($this->Response, true), true)) . '</pre>')
         );
         return $fields;
     }
