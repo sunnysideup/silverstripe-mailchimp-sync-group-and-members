@@ -3,7 +3,7 @@
 namespace Sunnysideup\MailchimpSyncGroupAndMembers\Api;
 
 use DrewM\MailChimp\MailChimp;
-use MailchimpSyncInterface;
+use Sunnysideup\MailchimpSyncGroupAndMembers\Interfaces\MailchimpSyncInterface;
 use SilverStripe\Core\Config\Configurable;
 use SilverStripe\Core\Environment;
 use SilverStripe\Core\Injector\Injectable;

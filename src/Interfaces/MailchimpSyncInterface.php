@@ -1,5 +1,7 @@
 <?php
 
+namespace Sunnysideup\MailchimpSyncGroupAndMembers\Interfaces;
+
 use SilverStripe\Security\Group;
 use SilverStripe\Security\Member;
 
