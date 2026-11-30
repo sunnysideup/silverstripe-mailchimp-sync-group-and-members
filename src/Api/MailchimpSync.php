@@ -11,7 +11,6 @@ use SilverStripe\Core\Injector\Injector;
 use SilverStripe\ORM\DataList;
 use SilverStripe\Security\Group;
 use SilverStripe\Security\Member;
-use Sunnysideup\MailchimpSyncGroupAndMembers\Extensions\GroupExtension;
 use Sunnysideup\MailchimpSyncGroupAndMembers\Model\MailchimpLog;
 
 /**
@@ -45,7 +44,7 @@ class MailchimpSync implements MailchimpSyncInterface
 
     public static function has_subscribe_permission(): bool
     {
-        return Environment::getEnv('SS_HAS_MAILCHIMP_SUBSCRIBE_PERMISSION') ? true : false;
+        return (bool) Environment::getEnv('SS_HAS_MAILCHIMP_SUBSCRIBE_PERMISSION');
     }
 
     public static function subscribe_permission_style(): string
@@ -166,7 +165,7 @@ class MailchimpSync implements MailchimpSyncInterface
     public function addOrUpdateGroup(Group $group): MailchimpSyncInterface
     {
         // Tag will automatically be created if it does not exist
-        $this->bulkAddOrUpdateMembers($group->Members()->filter('IncludeInMailChimp', true), $group);
+        $this->bulkAddOrUpdateMembers($group->Members()->filter(['IncludeInMailChimp' => true]), $group);
         return $this;
     }
 
@@ -185,7 +184,7 @@ class MailchimpSync implements MailchimpSyncInterface
 
     public function getAllCurrentGroupTagNames(): array
     {
-        return Group::get()->filter('IncludeInMailChimp', true)->column('Code');
+        return Group::get()->filter(['IncludeInMailChimp' => true])->column('Code');
     }
 
     public function getGroupTagID(Group $group): ?int
