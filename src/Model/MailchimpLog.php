@@ -36,7 +36,7 @@ class MailchimpLog extends DataObject
 
     public static function start_log(?Member $member, ?Group $group, string $request)
     {
-        $log = new MailchimpLog();
+        $log = MailchimpLog::create();
         $log->MemberID = $member?->ID;
         $log->GroupID = $group?->ID;
         $log->Request = $request;
