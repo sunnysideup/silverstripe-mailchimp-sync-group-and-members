@@ -8,11 +8,15 @@
 [![License](https://poser.pugx.org/sunnysideup/mailchimp-sync-group-and-members/license)](https://packagist.org/packages/sunnysideup/mailchimp-sync-group-and-members)
 [![Monthly Downloads](https://poser.pugx.org/sunnysideup/mailchimp-sync-group-and-members/d/monthly)](https://packagist.org/packages/sunnysideup/mailchimp-sync-group-and-members)
 
-## Documentation
+## TL;DR
 
--   [Developer Docs](docs/en/INDEX.md)
--   [User Guide](docs/en/userguide.md)
--   [API Docs](http://docs.ssmods.com/sunnysideup/mailchimp-sync-group-and-members/classes.xhtml)
+Please set the following in your `.env` file:
+
+`SS_MAILCHIMP_API_KEY` (string, required)
+`SS_MAILCHIMP_LIST_ID` (string, required)
+`SS_HAS_MAILCHIMP_SUBSCRIBE_PERMISSION` (bool, optional, set to true to skip double-opt-in)
+
+You can get these from your MailChimp account.
 
 ## Requirements
 
